@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Xyloz Glow Stick</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        .checkout-page {
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+        }
+        .checkout-form-container {
+            padding: 3rem;
+        }
+        .order-summary {
+            padding: 3rem;
+            height: fit-content;
+        }
+        h2 { margin-bottom: 2rem; font-size: 2rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; color: var(--text-secondary); font-size: 0.9rem; }
+        input {
+            width: 100%;
+            padding: 1rem;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-family: inherit;
+        }
+        input:focus { border-color: var(--neon-green); outline: none; }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .total { font-size: 1.5rem; font-weight: 700; color: var(--neon-green); border-bottom: none; margin-top: 1rem; }
+        .payment-methods { margin-bottom: 2rem; }
+        .payment-option {
+            background: #111;
+            border: 1px solid #333;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .payment-option:hover { border-color: rgba(255,255,255,0.2); }
+        .payment-option.active { border-color: var(--neon-green); background: rgba(57, 255, 20, 0.05); }
+        .payment-option input { width: auto; margin: 0; }
+        .place-order-btn {
+            width: 100%;
+            padding: 1.5rem;
+            background: var(--neon-green);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: transform 0.3s;
+        }
+        .place-order-btn:hover { transform: translateY(-3px); }
+        @media (max-width: 900px) {
+            .checkout-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body style="background: #050505;">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">XYLOZ.</a>
+            <a href="index.html" style="color: #fff; text-decoration: none;">← Back to Store</a>
+        </div>
+    </nav>
+
+    <div class="checkout-page">
+        <div class="checkout-grid">
+            <div class="checkout-form-container solid-panel">
+                <h2>Shipping Information</h2>
+                <form id="checkout-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" required placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" required placeholder="Doe">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping Address</label>
+                        <input type="text" required placeholder="123 Neon St">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" required placeholder="Mumbai">
+                        </div>
+                        <div class="form-group">
+                            <label>PIN Code</label>
+                            <input type="text" required placeholder="400001">
+                        </div>
+                    </div>
+                    <h2 style="margin-top: 3rem;">Payment Method</h2>
+                    <div class="payment-methods">
+                        <label class="payment-option active" onclick="selectPayment('card')">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span>Credit / Debit Card</span>
+                        </label>
+                        <label class="payment-option" onclick="selectPayment('razorpay')">
+                            <input type="radio" name="payment" value="razorpay">
+                            <span>Razorpay (UPI, Netbanking)</span>
+                        </label>
+                        <label class="payment-option" onclick="selectPayment('cod')">
+                            <input type="radio" name="payment" value="cod">
+                            <span>Cash on Delivery (COD)</span>
+                        </label>
+                    </div>
+
+                    <div id="card-details">
+                        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Secure transactions powered by Xyloz Pay</p>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" placeholder="XXXX XXXX XXXX XXXX">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry</label>
+                                <input type="text" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="cod-message" style="display: none; padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 8px; border-left: 4px solid var(--neon-green);">
+                        <p>Pay with cash upon delivery. Please ensure someone is available at the address to receive the package.</p>
+                    </div>
+
+                    <div id="razorpay-message" style="display: none; padding: 1.5rem; background: rgba(255,255,255,0.05); border-radius: 8px; border-left: 4px solid var(--neon-blue);">
+                        <p>You will be redirected to Razorpay to complete your payment via UPI, Wallet, or Netbanking.</p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="order-summary solid-panel">
+                <h2>Order Summary</h2>
+                <div id="summary-items">
+                    <!-- Injected by JS -->
+                </div>
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <span style="color: var(--neon-green);">FREE</span>
+                </div>
+                <div class="summary-item total">
+                    <span>Total</span>
+                    <span id="total-price">₹0</span>
+                </div>
+                <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple logic for checkout page
+        function loadSummary() {
+            const cartCount = localStorage.getItem('dolphin_cart_count') || 0;
+            const summaryItems = document.getElementById('summary-items');
+            const subtotalEl = document.getElementById('subtotal');
+            const totalEl = document.getElementById('total-price');
+
+            if (cartCount > 0) {
+                const price = 699;
+                const total = price * cartCount;
+                summaryItems.innerHTML = `
+                    <div class="summary-item">
+                        <span>Dolphin Glow Stick (100pc) x ${cartCount}</span>
+                        <span>₹${total}</span>
+                    </div>
+                `;
+                subtotalEl.innerText = `₹${total}`;
+                totalEl.innerText = `₹${total}`;
+            } else {
+                summaryItems.innerHTML = '<p>Your cart is empty.</p>';
+            }
+        }
+
+        function selectPayment(method) {
+            const cardDetails = document.getElementById('card-details');
+            const codMessage = document.getElementById('cod-message');
+            const razorpayMessage = document.getElementById('razorpay-message');
+            const options = document.querySelectorAll('.payment-option');
+
+            options.forEach(opt => opt.classList.remove('active'));
+            cardDetails.style.display = 'none';
+            codMessage.style.display = 'none';
+            razorpayMessage.style.display = 'none';
+            
+            if (method === 'card') {
+                cardDetails.style.display = 'block';
+                document.querySelector('input[value="card"]').parentElement.classList.add('active');
+            } else if (method === 'razorpay') {
+                razorpayMessage.style.display = 'block';
+                document.querySelector('input[value="razorpay"]').parentElement.classList.add('active');
+            } else {
+                codMessage.style.display = 'block';
+                document.querySelector('input[value="cod"]').parentElement.classList.add('active');
+            }
+        }
+
+        function sendWhatsAppMessage(method, paymentId = "") {
+            const firstName = document.querySelector('input[placeholder="John"]').value;
+            const lastName = document.querySelector('input[placeholder="Doe"]').value;
+            const email = document.querySelector('input[placeholder="john@example.com"]').value;
+            const address = document.querySelector('input[placeholder="123 Neon St"]').value;
+            const city = document.querySelector('input[placeholder="Mumbai"]').value;
+            const pin = document.querySelector('input[placeholder="400001"]').value;
+            const cartCount = localStorage.getItem('dolphin_cart_count') || 0;
+            const total = 699 * cartCount;
+
+            const message = `🛍️ *New Order Received!*%0A%0A` +
+                `*Customer:* ${firstName} ${lastName}%0A` +
+                `*Email:* ${email}%0A` +
+                `*Address:* ${address}, ${city} - ${pin}%0A%0A` +
+                `*Items:* 100pc Glow Stick Pack x ${cartCount}%0A` +
+                `*Total Amount:* ₹${total}%0A` +
+                `*Payment Method:* ${method.toUpperCase()}%0A` +
+                (paymentId ? `*Payment ID:* ${paymentId}%0A` : "");
+
+            const whatsappUrl = `https://wa.me/917025100297?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function payWithRazorpay() {
+            const cartCount = localStorage.getItem('dolphin_cart_count') || 0;
+            const amount = 699 * cartCount * 100; // in paise
+
+            const options = {
+                "key": "rzp_live_Spb87grnSWdxuF", // Your actual Key ID
+                "amount": amount,
+                "currency": "INR",
+                "name": "Xyloz Glow Sticks",
+                "description": "Purchase of " + cartCount + " Glow Stick Pack(s)",
+                "image": "images/hero_main.jpg.jpeg",
+                "handler": function (response){
+                    alert("Payment Successful! Opening WhatsApp to send order details.");
+                    sendWhatsAppMessage('Razorpay', response.razorpay_payment_id);
+                    localStorage.setItem('dolphin_cart_count', 0);
+                    window.location.href = 'index.html';
+                },
+                "prefill": {
+                    "name": document.querySelector('input[placeholder="John"]').value + " " + document.querySelector('input[placeholder="Doe"]').value,
+                    "email": document.querySelector('input[placeholder="john@example.com"]').value
+                },
+                "theme": {
+                    "color": "#39ff14"
+                }
+            };
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+
+        function placeOrder() {
+            const selectedMethod = document.querySelector('input[name="payment"]:checked').value;
+            
+            if (selectedMethod === 'razorpay') {
+                payWithRazorpay();
+            } else {
+                alert('Success! Opening WhatsApp to send your shipping details to us.');
+                sendWhatsAppMessage(selectedMethod);
+                localStorage.setItem('dolphin_cart_count', 0);
+                window.location.href = 'index.html';
+            }
+        }
+
+        loadSummary();
+    </script>
+</body>
+</html>

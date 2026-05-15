@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xyloz | 100pc Anti-Gravity Glow Sticks</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">XYLOZ.</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#pricing">Shop</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+            <div class="nav-cart">
+                <a href="checkout.html" class="cart-btn-nav">
+                    🛒 <span id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div class="magical-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="stars-overlay"></div>
+    </div>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-flex">
+                <div class="hero-left">
+                    <h1 class="hero-title">XYLOZ <span>GLOW STICK</span></h1>
+                    <h2 class="hero-subtitle">100 Pieces of Pure Neon Energy.</h2>
+                    <a href="#pricing" class="shop-now-btn">Shop Now</a>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-image-wrapper">
+                        <img src="images/sticks.jpg.jpg" class="hero-main-img anti-gravity-anim" alt="Dolphin Glow Sticks">
+                    </div>
+                    <div class="floating-glow-sticks">
+                        <img src="images/rings.jpg.jpg" class="float-img img-2" alt="Glowing Rings">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section A: Instant Value Bar -->
+        <section class="value-bar-section">
+            <div class="value-bar-container glass-panel">
+                <div class="value-item">
+                    <div class="value-icon">🚚</div>
+                    <span>Free Delivery</span>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🔄</div>
+                    <span>10 Days Replacement</span>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">💵</div>
+                    <span>Cash on Delivery</span>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🛡️</div>
+                    <span>Secure Transaction</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section B: Pricing & Conversion Card -->
+        <section class="pricing-section" id="pricing">
+            <div class="pricing-container solid-panel">
+                <div class="pricing-left">
+                    <div class="floating-product-wrapper">
+                        <img src="images/ezgif-frame-001.png" alt="Dolphin Glow Stick Pack" class="pricing-img anti-gravity-anim">
+                    </div>
+                </div>
+                <div class="pricing-right">
+                    <div class="brand-tag">
+                        <span class="top-brand">Top Brand: Party Propz</span>
+                        <span class="badge">100K+ Recent Orders</span>
+                    </div>
+                    <h2>The Ultimate 100pc Party Pack</h2>
+                    <div class="price-logic">
+                        <span class="current-price">₹699</span>
+                        <span class="mrp">₹999</span>
+                        <span class="discount">(30% Off)</span>
+                    </div>
+                    <div class="cta-group">
+                        <button class="buy-now-btn pulse-anim" onclick="directBuy()">Buy Now</button>
+                        <button class="add-to-cart-btn" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section C: Product "Magic" Features -->
+        <section class="magic-features-section" id="features">
+            <div class="section-header">
+                <h2>The Magic Inside</h2>
+            </div>
+            <div class="magic-grid">
+                <div class="magic-card glass-panel hover-glow">
+                    <img src="images/arm.jpg.jpg" alt="Versatility" class="feature-img-small">
+                    <h3>100 Sticks, Infinite Possibilities.</h3>
+                    <p>Create bracelets, necklaces, and glasses with included connectors. Safe for kids and adults.</p>
+                </div>
+                <div class="magic-card glass-panel hover-glow">
+                    <img src="images/WhatsApp Image 2026-05-08 at 2.11.29 PM (2).jpeg" alt="Performance" class="feature-img-small">
+                    <h3>Full Body Glow.</h3>
+                    <p>Designed for dance shows, festivals, and disco themes. Use as body lights or radium bands.</p>
+                </div>
+                <div class="magic-card glass-panel hover-glow">
+                    <img src="images/5ac38618-90c6-4e82-b9a3-81798349f061._CR0,0,300,300_PT0_SX300__.jpg" alt="Specs" class="feature-img-small">
+                    <h3>7 Vivid Shades.</h3>
+                    <p>Chemiluminescence technology—no external energy needed. Just snap and glow.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section D: Technical Deep-Dive -->
+        <section class="science-section">
+            <div class="science-container">
+                <div class="blueprint-visual">
+                    <!-- CSS Blueprint -->
+                    <div class="blueprint-stick">
+                        <div class="blueprint-label top">Translucent Tube</div>
+                        <div class="blueprint-label middle">Isolated Substances</div>
+                        <div class="blueprint-label bottom">Chemiluminescence</div>
+                    </div>
+                </div>
+                <div class="science-text">
+                    <h2>The Science of Glow</h2>
+                    <p>Experience the marvel of isolated substances within a translucent tube. A simple snap merges them to create instant chemiluminescence.</p>
+                    <div class="alternative-box glass-panel">
+                        <h4>Need a reusable option?</h4>
+                        <p>Check out our 60+ Hour LED alternative (Mini LED Glowstick) for emergency kits and waterproof safety.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section E: Social Proof & Transparency -->
+        <section class="social-proof-section">
+            <div class="social-proof-container glass-panel">
+                <div class="rating-header">
+                    <span class="stars">★★★★☆</span>
+                    <h2>3.8/5 Stars</h2>
+                    <p>(1,266+ Global Ratings)</p>
+                </div>
+                
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-content">"Amazing for my kid's birthday! They stayed bright all night and the kids loved making glasses with the connectors."</p>
+                        <p class="review-author">- Anita S.</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★☆</div>
+                        <p class="review-content">"Great colors, very easy to snap. A few were a bit dim but most were perfect. Worth the price."</p>
+                        <p class="review-author">- Rahul K.</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★☆☆</div>
+                        <p class="review-content">"Fun for the party, but some connectors were a bit tight for the kids to handle. Glow lasts about 4 hours."</p>
+                        <p class="review-author">- Priya M.</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-content">"Used these for a dance performance, looked incredible under the stage lights! Very high energy."</p>
+                        <p class="review-author">- Vikram R.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer & Trust -->
+    <footer class="footer-section">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">XYLOZ.</a>
+                <p>Bringing premium neon energy to your parties since 2018.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#pricing">Shop</a></li>
+                    <li><a href="#features">Features</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Support</h4>
+                <p>Email: help@dolphin.glow</p>
+                <p>Phone: +91 98765 43210</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="brand-authority">
+                <h3>87% Positive Ratings from 100K+ Customers.</h3>
+            </div>
+            <div class="safety-disclaimer">
+                <p><strong>Safety Disclaimer:</strong> Non-toxic, safe for all ages, one-time use (Chemical) vs. Multi-use (LED).</p>
+            </div>
+            <p class="copyright">&copy; 2026 Dolphin Glow Sticks. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
